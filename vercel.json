@@ -1,9 +1,0 @@
-{
-  "outputDirectory": "public",
-  "rewrites": [
-    {
-      "source": "/api/:path*",
-      "destination": "https://tech-radar-t0bb.onrender.com/api/:path*"
-    }
-  ]
-}
