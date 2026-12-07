@@ -179,7 +179,12 @@ const server=http.createServer(async(req,res)=>{
     throw fail(404,'Unknown endpoint');
   } catch(err) { if(!err.status) console.error(err);json(res,{error:err.status?err.message:'Server error'},err.status||500); }
 });
-server.listen(Number(process.env.PORT || 3000), process.env.HOST || '127.0.0.1', () => {
+const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.RENDER === 'true'
+    ? '0.0.0.0'
+    : '127.0.0.1';
+
+server.listen(PORT, HOST, () => {
     console.log('TechRadar listening on', server.address());
     startScheduler(sync);
 });
