@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Explore tech jobs, internships and hackathons, save searches, and track applications.">
+  <meta name="theme-color" content="#f8f9fd">
+  <title>TechRadar · India Tech Jobs</title>
+  <link rel="icon" href="./radar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#browse" aria-label="TechRadar home"><span class="brand-mark" data-icon="radar"></span>Tech<span>Radar</span></a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#browse" data-nav="browse"><span data-icon="compass"></span> Browse jobs</a>
+        <a href="#students" data-nav="students">Student tools</a>
+        <a href="#analytics" data-nav="analytics">Analytics</a>
+        <a href="#saved" data-nav="saved"><span data-icon="bookmark"></span> Saved <span class="nav-count" id="nav-count" hidden></span></a>
+        <a href="#notifications" data-nav="notifications">Notifications <span class="nav-count" id="unread-count" hidden></span></a>
+        <a href="#tracker" data-nav="tracker"><span data-icon="layers"></span> Tracker</a>
+      </nav>
+      <a class="profile-link" href="#profile" data-nav="profile"><span data-icon="sparkles"></span><span>My skills</span></a>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <div id="browse-view">
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="search-art" src="./job-search.png" width="320" height="249" alt="">
+        <div class="hero-content">
+          <h1 id="hero-title">Find a job that fits your interests and skills.</h1>
+          <p>Explore tech jobs across India, remote roles, internships, and upcoming hackathons.</p>
+          <form class="search-box" id="search-form" role="search">
+            <label for="search-input" class="visually-hidden">Search roles, companies, or skills</label>
+            <span data-icon="search"></span>
+            <input id="search-input" type="search" autocomplete="off" placeholder="Role, company, or skill">
+            <span data-icon="pin"></span><input type="search" id="hero-location" aria-label="Search by location" placeholder="City or location" list="city-options">
+            <button class="button primary" type="submit">Search jobs</button>
+          </form>
+          <div class="quick-search"><span>Popular:</span><button type="button" data-keyword="Frontend">Frontend</button><button type="button" data-keyword="Android">Android</button><button type="button" data-keyword="Data">Data</button><button type="button" data-keyword="DevOps">DevOps</button></div>
+        </div>
+      </section>
+      <div class="feed-metrics" id="feed-metrics" aria-label="Feed statistics"></div>
+      <section class="discover" aria-label="Explore by opportunity">
+        <div class="discover-tabs"><button type="button" data-kind="">All opportunities</button><button type="button" data-kind="Remote jobs">Remote jobs</button><button type="button" data-kind="Internships">Internships</button><button type="button" data-kind="Hackathons">Hackathons</button><button type="button" data-kind="Local jobs">Local jobs</button><button type="button" data-kind="Tamil Nadu districts">Tamil Nadu districts</button><button type="button" data-kind="Government openings">Government openings</button></div>
+        <h3>Hiring drives</h3><div class="discover-tabs"><button type="button" data-kind="Off-campus drive">Off-campus drive</button><button type="button" data-kind="Walk-in">Walk-in</button><button type="button" data-kind="Graduate trainee">Graduate trainee</button><button type="button" data-kind="Mass hiring">Mass hiring</button></div>
+        <section id="district-browser" class="district-browser" hidden aria-label="Tamil Nadu district jobs">
+          <label for="district-select">District</label>
+          <select id="district-select" class="select"></select>
+          <a id="district-website" target="_blank" rel="noopener noreferrer"></a>
+          <a id="district-export" href="/api/tamil-nadu/jobs.csv" download>Download live district listings (CSV)</a>
+          <p id="district-help"></p>
+        </section>
+        <label id="city-picker" hidden>City or area <input id="city-input" list="city-options" placeholder="e.g. Bengaluru" autocomplete="off"><datalist id="city-options"></datalist></label>
+      </section>
+      <div class="source-strip">
+        <div class="source-context"><span class="source-icon" data-icon="database"></span><div><strong id="source-title">India employer feeds</strong><p id="source-caption" aria-live="polite">Checking public career boards…</p></div></div>
+        <div class="source-controls">
+          <div class="segmented" aria-label="Listing source"><button type="button" data-source="sample" aria-pressed="false">Sample feed</button><button type="button" data-source="live" aria-pressed="true">Live feed</button></div>
+          <button id="refresh-live" class="icon-button" type="button" title="Refresh live feed" aria-label="Refresh live feed" hidden><span data-icon="refresh"></span></button>
+        </div>
+      </div>
+      <section class="portal-strip" aria-labelledby="platforms-title">
+        <div class="portal-top"><div><h2 id="platforms-title">Search job platforms</h2><p>Open results on each platform. LinkedIn, Naukri, and Indeed use your keyword and selected city.</p></div><div id="primary-portals" class="portal-links"></div></div>
+        <details class="portal-details"><summary>More platforms and source coverage <span data-icon="chevron"></span></summary>
+          <div id="additional-portals" class="portal-links"></div>
+          <div class="coverage"><h3>Connected sources</h3><a href="/monitor.html">View ingestion and link health</a><p>Employer boards and open hackathons refresh twice an hour. Each source shows its latest status.</p><ul id="coverage-list"></ul></div>
+        </details>
+      </section>
+      <details class="due-panel"><summary>Due this week</summary><div id="student-due"></div><a href="#students">Manage tasks and reminders</a></details>
+      <div class="browse-layout">
+        <aside class="filter-panel" aria-label="Job filters">
+          <div class="filter-heading"><h2><span data-icon="sliders"></span> Filters</h2><button id="clear-filters" class="text-button" type="button">Reset</button></div>
+          <details id="filter-details" open>
+            <summary><span data-icon="sliders"></span> Filters <span data-icon="chevron"></span></summary>
+            <div id="filter-fields"></div>
+          </details>
+        </aside>
+        <section class="results" aria-labelledby="results-title">
+          <div class="results-header">
+            <div><h2 id="results-title">Explore opportunities</h2><p id="results-count" role="status" aria-atomic="true"></p></div>
+            <div class="results-controls">
+              <button id="save-search" class="button quiet" type="button" hidden><span data-icon="bookmark"></span> Save search</button>
+              <label for="sort" class="visually-hidden">Sort jobs</label>
+              <select class="select sort" id="sort"><option value="regional">South India first</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="match">Best skill match</option><option value="company">Company A–Z</option></select>
+            </div>
+          </div>
+          <div id="active-filters" class="active-filters"></div>
+          <div id="job-list" class="job-list"></div>
+          <div class="load-more" id="pagination" hidden>
+            <button id="more-jobs" class="button quiet" type="button">Show more jobs</button>
+            <button id="all-jobs" class="button quiet" type="button">Show all jobs</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section id="students-view" class="subpage" hidden aria-labelledby="students-title">
+      <div class="subpage-header"><h1 id="students-title">Student tools</h1></div>
+      <div class="student-panels" id="student-panels"></div>
+    </section>
+    <section class="subpage" id="analytics-view" hidden aria-labelledby="analytics-title">
+      <div class="subpage-header"><h1 id="analytics-title">Applicant dashboard</h1><p>Your application activity, target roles and skills.</p></div>
+      <label class="period">Tracker period <select id="analysis-period" class="select"><option value="0">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label>
+      <div id="analysis"></div>
+    </section>
+    <section id="notifications-view" class="subpage" hidden aria-labelledby="notifications-title">
+      <div class="subpage-header"><h1 id="notifications-title">Job notifications</h1><p>Active openings first found by TechRadar in the past seven days.</p></div>
+      <section class="student-alert-box"><h2>Followed openings and deadlines</h2><div id="student-alerts"></div><a href="#students">Manage follows</a></section>
+      <div class="inbox-controls">
+        <label>Openings <select id="notification-scope" class="select"><option value="all">All jobs</option><option value="government">Government only</option><option value="searches">Saved-search matches</option><option value="skills">My skill matches</option></select></label>
+        <label><input type="checkbox" id="notification-unread"> Unread only</label>
+        <button type="button" id="read-notifications" class="button quiet">Mark all matching as read</button>
+      </div>
+      <p id="notification-status" role="status"></p><div id="notification-list" class="job-list"></div>
+      <button type="button" id="notification-more" class="button quiet" hidden>Show more notifications</button>
+    </section>
+    <section id="saved-view" class="subpage" hidden aria-labelledby="saved-title">
+      <div class="subpage-header"><div class="subpage-icon" data-icon="bookmark"></div><h1 id="saved-title">Saved jobs</h1><p>Keep interesting roles and searches together as you narrow down your options.</p></div>
+      <p><a class="text-button" href="#students">Manage application checklists</a></p><div class="saved-layout"><section><h2 class="section-title">Your shortlist <span id="saved-count"></span></h2><div id="saved-list" class="job-list"></div></section><section class="saved-searches"><h2 class="section-title">Saved searches</h2><div id="search-list"></div></section></div>
+    </section>
+    <section id="tracker-view" class="subpage" hidden aria-labelledby="tracker-title">
+      <div class="subpage-header"><div class="subpage-icon" data-icon="layers"></div><h1 id="tracker-title">Application tracker</h1><p>Track roles from your first application through interviews and offers.</p></div>
+      <p><a class="text-button" href="#students">Schedule interviews, assessments and follow-ups</a></p><div id="tracker-content"></div>
+    </section>
+    <section id="profile-view" class="subpage" hidden aria-labelledby="profile-title">
+      <div class="subpage-header"><div class="subpage-icon" data-icon="sparkles"></div><h1 id="profile-title">My skills</h1><p>Compare your skills with the technologies listed for each role.</p></div>
+      <section class="profile-form account-panel"><h2>Your account</h2><p id="account-status" role="status"></p>
+      <form id="account-form"><label>Username<input name="name" required minlength="3" maxlength="40" autocomplete="username" pattern="[A-Za-z0-9_.-]+"></label>
+      <label>Password<input name="password" type="password" required minlength="10" maxlength="256" autocomplete="current-password"></label>
+      <div class="profile-actions"><button class="button primary" value="login">Sign in</button><button class="button quiet" value="register">Create account</button></div></form>
+      <div class="profile-actions"><button class="button quiet" id="import-data" hidden>Import browser data</button><label class="button quiet" id="file-import" hidden>Import backup<input class="visually-hidden" id="import-file" type="file" accept=".json,application/json"></label><button class="button quiet" id="sign-out" hidden>Sign out</button></div></section>
+      <form id="profile-form" class="profile-form">
+        <label for="skill-input">Skills or résumé text</label>
+        <p id="skills-hint">Enter skills separated by commas, or paste relevant résumé text. Matching happens in your browser. Only the identified skills are saved.</p>
+        <textarea id="skill-input" rows="5" aria-describedby="skills-hint" placeholder="e.g. Kotlin, Jetpack Compose, React, SQL"></textarea>
+        <div class="profile-actions"><button type="submit" class="button primary"><span data-icon="sparkles"></span> Update skills</button><button type="button" id="clear-profile" class="button quiet">Clear skills</button></div>
+        <div id="profile-skills" class="active-filters" aria-live="polite"></div>
+      </form>
+      <section class="matched-section"><h2 class="section-title">Top skill matches</h2><div id="matched-list" class="job-list"></div></section>
+    </section>
+  </main>
+  <footer class="site-footer shell"><span>TechRadar</span><span>Explore publicly. Sign in under My skills to sync your shortlist and tracker.</span></footer>
+  <dialog id="job-dialog" aria-labelledby="detail-title"><div id="detail-content"></div></dialog>
+  <div id="notice" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="shell">Enable JavaScript to search jobs, open details, and save listings.</p></noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
