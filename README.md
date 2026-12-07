@@ -42,6 +42,17 @@ The server checks immediately at startup and at every :00 and :30 while running,
 
 Run one always-on Node process with a durable writable directory. Set HOST=0.0.0.0, the platform’s PORT, DATA_DIR to the mounted directory, and SECURE_COOKIES=1 behind an HTTPS reverse proxy. Forward the original Host header. Use a process supervisor or a container restart policy. Sleeping or ephemeral instances interrupt scheduled checks. Horizontal multi-instance scheduling is outside this single-server design.
 
+### Deploy the frontend to Vercel
+
+The Vercel project uses `public/` as its output directory. `vercel.json` proxies `/api/*` requests to the Render service, so the browser continues using same-origin API paths and session cookies. After the first Vercel deployment, set these Render environment variables and redeploy:
+
+- `HOST=0.0.0.0`
+- `FRONTEND_ORIGIN=https://your-project.vercel.app` (the exact Vercel origin, without a path)
+- `SECURE_COOKIES=1`
+- `DATA_DIR` set to the Render persistent disk mount path
+
+If you use a custom Vercel domain, set `FRONTEND_ORIGIN` to that exact origin instead.
+
 For a local Docker run:
 
 ```sh

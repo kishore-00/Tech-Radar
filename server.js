@@ -10,11 +10,13 @@ import { readFile } from 'node:fs/promises';
 import { boards, readBoard } from './sources.js';
 import { openStore, commitBoard } from './store.js';
 import { fileURLToPath } from 'node:url';
+import { isAllowedRequestOrigin } from './request-origin.js';
+import { startScheduler, nextCheck } from './scheduler.js';
 
 const hashPassword = promisify(scrypt);
 const root = new URL('./public/', import.meta.url);
 const db = openStore(process.env.DATA_DIR || fileURLToPath(new URL('./var/', import.meta.url)));
-import { startScheduler, nextCheck } from './scheduler.js';
+const frontendOrigin = process.env.FRONTEND_ORIGIN ? new URL(process.env.FRONTEND_ORIGIN).origin : undefined;
 const boardId = b => b.provider + '/' + b.slug;
 let running = false;
 async function sync() {
@@ -136,7 +138,7 @@ const server=http.createServer(async(req,res)=>{
       res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'private, no-cache'});return res.end(bytes);
     }
     if(req.method!=='GET' && (!req.headers['content-type']?.startsWith('application/json') ||
-      (req.headers.origin && new URL(req.headers.origin).host!==req.headers.host))) throw fail(403,'Invalid request origin');
+      !isAllowedRequestOrigin(req.headers.origin, req.headers.host, frontendOrigin))) throw fail(403,'Invalid request origin');
     const token=(req.headers.cookie || '').match(/(?:^|; )session=([0-9a-f]{64})(?:;|$)/)?.[1] || '';
     const user=db.prepare('SELECT users.* FROM users JOIN sessions ON users.id=sessions.user WHERE token=? AND expires>?').get(digest(token),Date.now());
     if(req.method==='GET' && path==='/api/account') return json(res,user?{name:user.name,state:JSON.parse(user.state),rev:user.rev}:{name:null});
@@ -177,7 +179,7 @@ const server=http.createServer(async(req,res)=>{
     throw fail(404,'Unknown endpoint');
   } catch(err) { if(!err.status) console.error(err);json(res,{error:err.status?err.message:'Server error'},err.status||500); }
 });
-server.listen(Number(process.env.PORT || 3000), '127.0.0.1', () => {
+server.listen(Number(process.env.PORT || 3000), process.env.HOST || '127.0.0.1', () => {
     console.log('TechRadar listening on', server.address());
     startScheduler(sync);
 });
